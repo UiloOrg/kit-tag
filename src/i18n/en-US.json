@@ -1,0 +1,18 @@
+{
+  "meta.title": "Tag",
+  "meta.description": "Lightweight category and status labels with semantic colors, sizes, closable and clickable states, and icons.",
+  "props.variant": "Semantic variant.",
+  "props.size": "Size.",
+  "props.closable": "Whether to show the close button.",
+  "props.closeLabel": "Accessible name for the close button; defaults to the current locale \"remove\" label.",
+  "props.disabled": "Whether interaction is disabled.",
+  "props.round": "Whether to use a pill radius.",
+  "props.bordered": "Whether to show a border.",
+  "props.clickable": "Whether the tag is clickable; enables keyboard and role support.",
+  "events.click": "Emitted when the tag is activated.",
+  "events.close": "Emitted when the close button is clicked; removal is controlled by the caller.",
+  "slots.default": "Tag content.",
+  "slots.icon": "Leading icon.",
+  "examples.BasicDemo": "Variants and sizes",
+  "examples.FeaturesDemo": "Interaction and appearance"
+}

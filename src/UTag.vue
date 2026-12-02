@@ -174,6 +174,11 @@ const onClose = (): void => {
   background: var(--uilo-color-bg-subtle);
   border: 1px solid transparent;
   border-radius: var(--uilo-radius-sm);
+
+  --uilo-tag-brand-tint-l: 0.95;
+  --uilo-tag-brand-tint-c: 0.02;
+  --uilo-tag-brand-tint-dark-l: 0.28;
+  --uilo-tag-brand-tint-dark-c: 0.04;
 }
 
 .u-tag--sm {
@@ -193,10 +198,26 @@ const onClose = (): void => {
 .u-tag--brand {
   color: var(--uilo-color-action-primary);
   background: color-mix(
-    in oklch,
+    in oklab,
     var(--uilo-color-action-primary) 12%,
     var(--uilo-color-bg-surface)
   );
+}
+
+/* 浅底只继承品牌色相：与无彩色做 oklch 混色时色相会被插值拉偏成粉色 */
+@supports (background: light-dark(red, blue)) and (background: oklch(from red l c h)) {
+  .u-tag--brand {
+    background: light-dark(
+      oklch(
+        from var(--uilo-color-action-primary) var(--uilo-tag-brand-tint-l)
+          var(--uilo-tag-brand-tint-c) h
+      ),
+      oklch(
+        from var(--uilo-color-action-primary) var(--uilo-tag-brand-tint-dark-l)
+          var(--uilo-tag-brand-tint-dark-c) h
+      )
+    );
+  }
 }
 
 .u-tag--brand.is-bordered {

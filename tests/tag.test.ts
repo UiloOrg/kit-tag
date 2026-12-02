@@ -2,6 +2,8 @@ import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { describe, expect, it } from 'vitest';
 
+import { UiloConfigProvider } from '@uilo/kit-config';
+
 import UTag from '../src/UTag.vue';
 
 describe('UTag', () => {
@@ -71,5 +73,35 @@ describe('UTag', () => {
     expect(wrapper.classes()).toContain('is-round');
     expect(wrapper.classes()).not.toContain('is-bordered');
     expect(wrapper.find('.u-tag__icon [data-test="icon"]').exists()).toBe(true);
+  });
+});
+
+describe('UTag 全局尺寸', () => {
+  it('未显式设置时使用全局 size，而不是组件内置 md', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: { config: { size: 'sm' } },
+      slots: { default: () => h(UTag, null, { default: () => '标签' }) },
+    });
+    expect(wrapper.find('.u-tag').classes()).toContain('u-tag--sm');
+  });
+
+  it('componentsDefault 覆盖全局 size', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: {
+        config: { size: 'sm', componentsDefault: { UTag: { props: { size: 'lg' } } } },
+      },
+      slots: { default: () => h(UTag) },
+    });
+    expect(wrapper.find('.u-tag').classes()).toContain('u-tag--lg');
+  });
+
+  it('实例显式 size 优先级最高', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: {
+        config: { size: 'sm', componentsDefault: { UTag: { props: { size: 'lg' } } } },
+      },
+      slots: { default: () => h(UTag, { size: 'md' }) },
+    });
+    expect(wrapper.find('.u-tag').classes()).toContain('u-tag--md');
   });
 });

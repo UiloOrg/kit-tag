@@ -187,7 +187,7 @@ const remove = (tag: string): void => {
 | `variant?`    | `TagVariant` | `'neutral'` | 语义类型。                                       |
 | `size?`       | `TagSize`    | `'md'`      | 尺寸。                                           |
 | `closable?`   | `boolean`    | `false`     | 是否显示关闭按钮。                               |
-| `closeLabel?` | `string`     | `—`         | 关闭按钮的无障碍名称；默认取当前语言的“移除”。   |
+| `closeLabel?` | `string`     | `''`        | 关闭按钮的无障碍名称；默认取当前语言的“移除”。   |
 | `disabled?`   | `boolean`    | `false`     | 是否禁用交互。                                   |
 | `round?`      | `boolean`    | `false`     | 是否使用胶囊圆角。                               |
 | `bordered?`   | `boolean`    | `true`      | 是否显示边框。                                   |

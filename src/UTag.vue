@@ -76,10 +76,10 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useUiloLocale } from '@uilo/kit-config';
+import { useUiloLocale, useComponentProps, useComponentSize } from '@uilo/kit-config';
 import { computed } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   variant: 'neutral',
   size: 'md',
   closable: false,
@@ -90,12 +90,14 @@ const props = withDefaults(defineProps<Props>(), {
   clickable: false,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UTag', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'UTag');
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
 const interactive = computed(() => props.clickable && !props.disabled);
 const tabindex = computed(() => (interactive.value ? 0 : undefined));
-const closeLabel = computed(() => props.closeLabel || locale.value.common.remove);
+const resolvedCloseLabel = computed(() => props.closeLabel || locale.value.common.remove);
 
 const onClick = (event: MouseEvent): void => {
   if (!interactive.value) return;
@@ -119,7 +121,7 @@ const onClose = (): void => {
     class="u-tag"
     :class="[
       `u-tag--${variant}`,
-      `u-tag--${size}`,
+      `u-tag--${resolvedSize}`,
       {
         'is-round': round,
         'is-bordered': bordered,
@@ -140,7 +142,7 @@ const onClose = (): void => {
       type="button"
       class="u-tag__close"
       :disabled="disabled"
-      :aria-label="closeLabel"
+      :aria-label="resolvedCloseLabel"
       @click.stop="onClose"
     >
       <svg

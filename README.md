@@ -187,7 +187,7 @@ const remove = (tag: string): void => {
 | `variant?`    | `TagVariant` | `'neutral'` | Semantic variant.                                                                    |
 | `size?`       | `TagSize`    | `'md'`      | Size.                                                                                |
 | `closable?`   | `boolean`    | `false`     | Whether to show the close button.                                                    |
-| `closeLabel?` | `string`     | `—`         | Accessible name for the close button; defaults to the current locale "remove" label. |
+| `closeLabel?` | `string`     | `''`        | Accessible name for the close button; defaults to the current locale "remove" label. |
 | `disabled?`   | `boolean`    | `false`     | Whether interaction is disabled.                                                     |
 | `round?`      | `boolean`    | `false`     | Whether to use a pill radius.                                                        |
 | `bordered?`   | `boolean`    | `true`      | Whether to show a border.                                                            |

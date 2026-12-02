@@ -191,8 +191,12 @@ const onClose = (): void => {
 }
 
 .u-tag--brand {
-  color: var(--uilo-color-action-primary-hover);
-  background: var(--uilo-color-action-subtle);
+  color: var(--uilo-color-action-primary);
+  background: color-mix(
+    in oklch,
+    var(--uilo-color-action-primary) 12%,
+    var(--uilo-color-bg-surface)
+  );
 }
 
 .u-tag--brand.is-bordered {

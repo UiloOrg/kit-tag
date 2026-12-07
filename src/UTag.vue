@@ -164,7 +164,7 @@ const onClose = (): void => {
   align-items: center;
   gap: var(--uilo-space-1);
   box-sizing: border-box;
-  height: 24px;
+  height: var(--uilo-size-24);
   padding: 0 var(--uilo-space-2);
   color: var(--uilo-color-text-secondary);
   font-family: var(--uilo-font-sans);
@@ -172,7 +172,7 @@ const onClose = (): void => {
   line-height: var(--uilo-line-height-none);
   white-space: nowrap;
   background: var(--uilo-color-bg-subtle);
-  border: 1px solid transparent;
+  border: var(--uilo-border-width-hairline) solid transparent;
   border-radius: var(--uilo-radius-sm);
 
   --uilo-tag-brand-tint-l: 0.95;
@@ -182,7 +182,7 @@ const onClose = (): void => {
 }
 
 .u-tag--sm {
-  height: 20px;
+  height: var(--uilo-size-20);
   padding: 0 var(--uilo-space-1);
   font-size: var(--uilo-font-size-12);
 }
@@ -307,8 +307,8 @@ const onClose = (): void => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 14px;
+  width: var(--uilo-size-14);
+  height: var(--uilo-size-14);
   margin-inline-end: calc(var(--uilo-space-1) * -1);
   padding: 0;
   color: inherit;
@@ -334,7 +334,7 @@ const onClose = (): void => {
 }
 
 .u-tag__close svg {
-  width: 10px;
-  height: 10px;
+  width: var(--uilo-size-10);
+  height: var(--uilo-size-10);
 }
 </style>

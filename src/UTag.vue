@@ -273,11 +273,6 @@ const onClose = (): void => {
   filter: brightness(0.92);
 }
 
-.u-tag.is-clickable:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .u-tag.is-disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -304,6 +299,7 @@ const onClose = (): void => {
 }
 
 .u-tag__close {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -319,14 +315,19 @@ const onClose = (): void => {
   opacity: 0.7;
 }
 
-.u-tag__close:hover {
-  opacity: 1;
-  filter: brightness(0.85);
+@media (hover: hover) and (pointer: fine) {
+  .u-tag__close:hover {
+    opacity: 1;
+    filter: brightness(0.85);
+  }
 }
 
-.u-tag__close:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
+@media (pointer: coarse), (width <= 640px) {
+  .u-tag__close::after {
+    position: absolute;
+    inset: calc((var(--uilo-size-14) - var(--uilo-control-height-touch-min)) / 2);
+    content: '';
+  }
 }
 
 .u-tag__close:disabled {

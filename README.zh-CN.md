@@ -16,7 +16,7 @@
 - 分类：基础
 - 起始版本：0.2.0
 - 仓库：[UiloOrg/kit-tag](https://github.com/UiloOrg/kit-tag)
-- 文档：[uilo.dev/zh-CN/components/tag](https://uilo.dev/zh-CN/components/tag)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/tag](https://uiloorg.github.io/kit/zh-CN/components/tag)
 
 ## 安装
 

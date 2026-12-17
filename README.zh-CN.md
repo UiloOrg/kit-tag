@@ -32,7 +32,7 @@ import { UTag } from '@uilo/kit-tag';
 
 ## 示例
 
-### 基础用法
+### BasicDemo
 
 ```vue
 <script setup lang="ts">

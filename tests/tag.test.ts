@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { UiloConfigProvider } from '@uilo/kit-config';
 
-import UTag from '../src/UTag.vue';
+import { UTag } from '../src';
 
 describe('UTag', () => {
   it('渲染默认语义与内容', () => {

@@ -12,7 +12,6 @@
 轻量分类与状态标记，支持语义色、尺寸、可关闭、可点击与图标。
 
 - 分类：基础
-- 起始版本：0.2.0
 - 仓库：[UiloOrg/kit-tag](https://github.com/UiloOrg/kit-tag)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/tag](https://uiloorg.github.io/kit/zh-CN/components/tag)
 

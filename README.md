@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-tag/blob/main/README.zh-
 Lightweight category and status labels with semantic colors, sizes, closable and clickable states, and icons.
 
 - Category: Basic
-- Since: 0.2.0
 - Repository: [UiloOrg/kit-tag](https://github.com/UiloOrg/kit-tag)
 - Documentation: [uiloorg.github.io/kit/components/tag](https://uiloorg.github.io/kit/components/tag)
 

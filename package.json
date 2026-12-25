@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-tag",
   "version": "1.0.0",
-  "description": "Uilo 标签组件",
+  "description": "Tag component for Uilo",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
